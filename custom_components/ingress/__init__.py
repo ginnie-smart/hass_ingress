@@ -19,6 +19,7 @@ from typing import TYPE_CHECKING, cast
 import voluptuous as vol
 from yarl import URL
 
+from . import device_address
 from .const import (
     DOMAIN,
     LOGGER as _LOGGER,
@@ -227,6 +228,7 @@ async def _async_init(hass: "HomeAssistant") -> "DomainData":
             hass.bus.async_fire(f"event_{DOMAIN}_reloaded", context=call.context)
 
         async_register_admin_service(hass, DOMAIN, SERVICE_RELOAD, reload_config)
+        device_address.async_register(hass)
 
         # init data
         data.update(config=config, panels=set())
