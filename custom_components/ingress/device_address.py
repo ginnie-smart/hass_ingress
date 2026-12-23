@@ -56,6 +56,8 @@ def async_register(hass: "HomeAssistant") -> None:
             return {"changed": False, "reason": "disabled"}
         if entry.state in (ConfigEntryState.SETUP_IN_PROGRESS, ConfigEntryState.UNLOAD_IN_PROGRESS):
             return {"changed": False, "reason": "busy"}
+        if not entry.state.recoverable:
+            return {"changed": False, "reason": "cannot_reload"}
         # Options win over data, as integrations read them.
         for where in ("options", "data"):
             values = getattr(entry, where)
